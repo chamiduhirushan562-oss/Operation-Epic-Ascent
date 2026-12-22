@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPERATION: EPIC ASCENT 🔥</title>
+  <style>
+    :root {
+      --bg1: #f4f1ea;
+      --bg2: #e7efe9;
+      --card: rgba(255, 255, 255, 0.88);
+      --text: #1c252c;
+      --muted: #5c6b73;
+      --accent: #2f7a6d;
+      --border: rgba(28, 37, 44, 0.11);
+      --phy: #0284c7;
+      --che: #d97706;
+      --bio: #16a34a;
+      --shadow: 0 12px 30px rgba(28, 37, 44, 0.08);
+    }
+    body[data-aura="1"] { --bg1: #f7efe4; --bg2: #efe6da; --accent: #b45309; }
+    body[data-aura="2"] { --bg1: #e8f3f1; --bg2: #dcece8; --accent: #0f766e; }
+    body[data-aura="3"] { --bg1: #eef0fa; --bg2: #e2e6f7; --accent: #4f46e5; }
+    body[data-aura="4"] { --bg1: #fdf1ec; --bg2: #f6e2d9; --accent: #c2410c; }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at top left, var(--bg1), var(--bg2));
+      transition: background 0.8s ease;
+      padding: 16px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand .sub { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .chip {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
+      box-shadow: var(--shadow);
+    }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button, input, select, textarea {
+      font: inherit; border-radius: 12px; border: 1px solid var(--border);
+      padding: 9px 12px; background: #fff; color: var(--text);
+    }
+    button {
+      background: var(--accent); color: #fff; border: none; font-weight: 600;
+      cursor: pointer; transition: transform .15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button.ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    button.warn { background: #b45309; }
+    button.danger { background: #b91c1c; }
+    button.sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 9px; }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .profile-hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 14px;
+    }
+    @media (max-width: 680px) { .profile-hero { grid-template-columns: 1fr; } }
+    .profile-box { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 62px; height: 62px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); color: #fff; font-size: 1.6rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; border: 2px solid #fff; box-shadow: var(--shadow);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .live-clock { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+    .countdown-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; text-align: center;
+    }
+    .cd-cell {
+      background: rgba(255,255,255,0.75); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 4px;
+    }
+    .cd-cell strong { display: block; font-size: 1.15rem; color: var(--accent); }
+    .cd-cell span { font-size: 0.68rem; color: var(--muted); }
+
+    .envelope {
+      background: linear-gradient(135deg, #fffdf7, #f4ece0);
+      border: 1.5px dashed var(--accent);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      animation: popIn .35s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    .banner {
+      background: linear-gradient(120deg, var(--accent), #115e59);
+      color: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      animation: popIn .35s ease;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .bar { height: 9px; background: rgba(0,0,0,0.08); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar > i { display: block; height: 100%; background: var(--accent); transition: width .35s ease; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab.inactive { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+    .task {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 13px; margin-bottom: 8px;
+    }
+    .task.done { opacity: 0.62; }
+    .task.done .t-title { text-decoration: line-through; }
+    .task-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tag { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: #fff; }
+    .Physics { background: var(--phy); }
+    .Chemistry { background: var(--che); }
+    .Biology { background: var(--bio); }
+
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 125px; padding-top: 14px; }
+    .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .col i { width: 100%; border-radius: 6px 6px 0 0; background: var(--accent); display: block; min-height: 3px; }
+    .col span { font-size: 0.68rem; color: var(--muted); }
+    .col em { font-style: normal; font-size: 0.65rem; color: var(--text); font-weight: 600; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .hidden { display: none !important; }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body data-aura="0">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1 id="greetingTitle">OPERATION: EPIC ASCENT 🔥</h1>
+        <div class="sub" id="openingLine">හෙමින් පටන් ගමු — අද එක පියවරක් ඇති.</div>
+      </div>
+      <div class="row-actions">
+        <span class="chip" id="syncChip">Local Mode</span>
+        <span class="chip" id="milestoneChip">10h Drop: 0.0 / 10h</span>
+        <button class="ghost sm" onclick="openAdminModal()">Admin</button>
+      </div>
+    </div>
+
+    <!-- STUDENT PROFILE + LIVE TIME + EXAM COUNTDOWN -->
+    <div class="profile-hero">
+      <div class="card profile-box" style="margin:0;">
+        <div class="avatar" id="studentAvatar">S</div>
+        <div>
+          <strong id="studentName" style="font-size:1.15rem;">Sayurangi</strong>
+          <div class="muted" id="studentTagline">A/L Science · Calm & Steady Ascent</div>
+          <div class="live-clock" id="liveClock">--:--:--</div>
+          <div class="muted" id="liveDate">Loading date...</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin:0;">
+        <strong id="examLabel">A/L Exam Countdown</strong>
+        <div class="muted" id="examDateDisplay">Target date not set</div>
+        <div class="countdown-grid">
+          <div class="cd-cell"><strong id="cdDays">00</strong><span>DAYS</span></div>
+          <div class="cd-cell"><strong id="cdHours">00</strong><span>HRS</span></div>
+          <div class="cd-cell"><strong id="cdMins">00</strong><span>MIN</span></div>
+          <div class="cd-cell"><strong id="cdSecs">00</strong><span>SEC</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mentorNoteBox" class="envelope hidden">
+      <div>
+        <strong>💌 Secret Note from Mentor</strong>
+        <div id="mentorNoteText" class="muted" style="margin-top:4px;"></div>
+      </div>
+      <button class="sm" onclick="dismissMentorNote()">Open & Close</button>
+    </div>
+
+    <div id="surpriseBox" class="envelope hidden">
+      <div>
+        <strong id="surpriseTitle">🎁 Mystery Envelope</strong>
+        <div id="surpriseBody" class="muted" style="margin-top:4px;"></div>
+      </div>
+      <button class="ghost sm" onclick="document.getElementById('surpriseBox').classList.add('hidden')">Nice</button>
+    </div>
+
+    <div id="rewardBanner" class="banner hidden">
+      <div>
+        <strong id="rewardTitle">🏆 10-Hour Ascent Reward Unlocked!</strong>
+        <div id="rewardDesc" style="font-size:0.88rem; opacity:.95;"></div>
+      </div>
+      <button class="ghost sm" onclick="document.getElementById('rewardBanner').classList.add('hidden')">Claimed</button>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <div class="muted">Today's Tasks</div>
+        <div class="stat-val" id="todayStat">0/0</div>
+        <div class="bar"><i id="todayBar" style="width:0%"></i></div>
+      </div>
+      <div class="card">
+        <div class="muted">Manual Study Time</div>
+        <div class="stat-val" id="totalHoursStat">0.0h</div>
+        <div class="muted" id="next10hHint">Next 10h surprise in 10.0h</div>
+      </div>
+      <div class="card">
+        <div class="muted">Ascent Tier</div>
+        <div class="stat-val" id="tierStat">Tier 0</div>
+        <div class="bar"><i id="tierBar" style="width:0%"></i></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab" id="tab-today" onclick="switchView('today')">Today's Tasks</button>
+      <button class="tab inactive" id="tab-all" onclick="switchView('all')">All Tasks</button>
+      <button class="tab inactive" id="tab-charts" onclick="switchView('charts')">Study Charts</button>
+      <button class="tab inactive" id="tab-rewards" onclick="switchView('rewards')">Rewards</button>
+    </div>
+
+    <div id="view-tasks" class="card">
+      <div class="row-actions" style="justify-content:space-between; margin-bottom:10px;">
+        <strong id="tasksHeading">Today's Recordings</strong>
+        <select id="subjectFilter" onchange="render()">
+          <option value="ALL">All Subjects</option>
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Biology">Biology</option>
+        </select>
+      </div>
+      <div id="taskList"></div>
+    </div>
+
+    <div id="view-charts" class="card hidden">
+      <div class="row-actions" style="justify-content:space-between; margin-bottom:10px;">
+        <strong>Manual Study Time Logs (Auto-add නෑ)</strong>
+        <button class="sm" onclick="openManualLogModal()">+ Log Study Time</button>
+      </div>
+      <div class="charts-grid">
+        <div class="card" style="margin:0;">
+          <div class="muted">Daily (Last 7 days - hrs)</div>
+          <div class="bars" id="dailyChart"></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="muted">Weekly (Last 4 weeks - hrs)</div>
+          <div class="bars" id="weeklyChart"></div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="muted">Monthly (Last 6 months - hrs)</div>
+          <div class="bars" id="monthlyChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-rewards" class="card hidden">
+      <strong>10-Hour Milestone Rewards</strong>
+      <p class="muted">හැම පැය 10ක manual study time එකකටම reward එකක් unlock වෙනවා.</p>
+      <div id="rewardsList"></div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="card hidden" style="border: 2px solid var(--accent);">
+      <div class="row-actions" style="justify-content:space-between; margin-bottom:12px;">
+        <strong>🛡️ Admin / Mentor Control Panel</strong>
+        <button class="ghost sm" onclick="closeAdmin()">Lock / Exit</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin:0;">
+          <strong>Student Profile & Exam Countdown</strong>
+          <div class="stack" style="margin-top:8px;">
+            <input id="admStudentName" placeholder="Student Name" />
+            <input id="admStudentTag" placeholder="Tagline (e.g. A/L Science)" />
+            <input id="admAvatarUrl" placeholder="Profile Photo URL (optional)" />
+            <input id="admExamLabel" placeholder="Exam Title (e.g. A/L 2027 Exam)" />
+            <input id="admExamDate" type="datetime-local" />
+            <button onclick="adminSaveProfile()">Save Profile & Exam</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <strong>Greeting & Add Task</strong>
+          <div class="stack" style="margin-top:8px;">
+            <input id="admGreeting" placeholder="Header title" />
+            <button class="ghost" onclick="adminSaveGreeting()">Save Title</button>
+            <select id="admSubj">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+            </select>
+            <input id="admTitle" placeholder="Recording / Task title" />
+            <input id="admDate" type="date" />
+            <input id="admUrl" placeholder="YouTube / Drive link (optional)" />
+            <button onclick="adminAddTask()">+ Add Task</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <strong>Manual Study Time (Add)</strong>
+          <div class="stack" style="margin-top:8px;">
+            <select id="admLogSubj">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+            </select>
+            <input id="admLogDate" type="date" />
+            <input id="admLogMins" type="number" min="1" placeholder="Minutes (e.g. 90)" />
+            <button class="warn" onclick="adminAddStudyLog()">+ Add Study Time</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <strong>Sinhala Lines, Secret Note & Rewards</strong>
+          <div class="stack" style="margin-top:8px;">
+            <input id="admSinhala" placeholder="New Sinhala motivation line" />
+            <button class="ghost" onclick="adminAddSinhala()">+ Add Sinhala Line</button>
+            <textarea id="admSecret" rows="2" placeholder="Secret note for next open..."></textarea>
+            <button onclick="adminSetSecret()">Send Secret Note</button>
+            <input id="admRewardHours" type="number" min="10" step="10" value="10" placeholder="Milestone hours (10, 20...)" />
+            <input id="admRewardText" placeholder="Reward (e.g. Bubble tea / 1hr break)" />
+            <button onclick="adminAddReward()">+ Add Reward</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong>Manage Tasks</strong>
+        <div id="adminTaskList" style="margin-top:8px;"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong>Manage Manual Study Logs</strong>
+        <div id="adminLogList" style="margin-top:8px;"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong>Manage Sinhala Lines & Rewards</strong>
+        <div id="adminMetaList" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://esm.sh/firebase@11.1.0/app";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://esm.sh/firebase@11.1.0/firestore";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDVQrEB18W2bASR1KHGVYG4Jny-Fpk82F0",
+      authDomain: "operation-epic-ascent.firebaseapp.com",
+      projectId: "operation-epic-ascent",
+      storageBucket: "operation-epic-ascent.firebasestorage.app",
+      messagingSenderId: "936728030472",
+      appId: "1:936728030472:web:4bfb18bea41ce65adc10bd",
+      measurementId: "G-25RLQ323EM"
+    };
+
+    const ADMIN_PIN = "chamix123";
+    const ROOM_DOC = "epic_ascent_rooms/main";
+    const LOCAL_KEY = "epic_ascent_state_v1";
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    const defaultState = () => ({
+      greeting: "OPERATION: EPIC ASCENT 🔥",
+      studentName: "Sayurangi",
+      studentTagline: "A/L Science · Calm & Steady Ascent",
+      avatarUrl: "",
+      examLabel: "A/L Exam Countdown",
+      examDate: "2027-08-02T08:30",
+      secretNote: "",
+      secretSeen: false,
+      lastClaimed10hTier: 0,
+      sinhalaLines: [
+        "හෙමින් පටන් ගමු — අද එක පියවරක් ඇති.",
+        "පරණ ගොඩවල් ගැන හිතන්න එපා; මේ tick එක විතරයි වැදගත්.",
+        "ශාන්ත මනසකින් කරන පැය භාගයත් ලොකු ජයග්‍රහණයක්."
+      ],
+      rewards: [
+        { id: "r10", hours: 10, title: "First Summit Treat", desc: "10 hours complete! Cozy snack / break." },
+        { id: "r20", hours: 20, title: "Ridge Reward", desc: "20 hours complete! Guilt-free evening hangout." }
+      ],
+      tasks: [
+        { id: "t1", subject: "Physics", title: "Mechanics Rec - Part 1", date: todayStr(), url: "", done: false },
+        { id: "t2", subject: "Chemistry", title: "Organic Mechanisms Recap", date: todayStr(), url: "", done: false },
+        { id: "t3", subject: "Biology", title: "Ecology Recording", date: todayStr(), url: "", done: false }
+      ],
+      studyLogs: []
+    });
+
+    let state = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null") || defaultState();
+    let currentView = "today";
+    let isAdmin = false;
+    let roomRef = null;
+
+    function updateClockAndCountdown() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("en-GB", {
+        timeZone: "Asia/Colombo", hour12: true
+      });
+      document.getElementById("liveDate").textContent = now.toLocaleDateString("en-GB", {
+        timeZone: "Asia/Colombo", weekday: "short", day: "numeric", month: "short", year: "numeric"
+      });
+
+      const targetStr = state.examDate;
+      if (!targetStr) {
+        document.getElementById("examDateDisplay").textContent = "Set target date in Admin panel";
+        ["cdDays","cdHours","cdMins","cdSecs"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      const target = new Date(targetStr);
+      const diff = target.getTime() - now.getTime();
+      document.getElementById("examDateDisplay").textContent = target.toLocaleString("en-GB", {
+        day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      if (diff <= 0) {
+        ["cdDays","cdHours","cdMins","cdSecs"].forEach(id => document.getElementById(id).textContent = "00");
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    setInterval(updateClockAndCountdown, 1000);
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const [col, id] = ROOM_DOC.split("/");
+      roomRef = doc(db, col, id);
+      onSnapshot(roomRef, (snap) => {
+        if (snap.exists()) {
+          state = { ...defaultState(), ...snap.data() };
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+          document.getElementById("syncChip").textContent = "Live Sync ●";
+          render();
+        } else {
+          setDoc(roomRef, state).catch(() => {});
+        }
+      }, () => {
+        document.getElementById("syncChip").textContent = "Local Fallback";
+      });
+    } catch {
+      document.getElementById("syncChip").textContent = "Local Mode";
+    }
+
+    function persist() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      if (roomRef) setDoc(roomRef, state, { merge: true }).catch(() => {});
+      render();
+    }
+
+    function pickOpeningLine() {
+      const lines = state.sinhalaLines?.length ? state.sinhalaLines : defaultState().sinhalaLines;
+      document.getElementById("openingLine").textContent = lines[Math.floor(Math.random() * lines.length)];
+    }
+
+    function totalHours() {
+      const mins = (state.studyLogs || []).reduce((s, l) => s + Number(l.minutes || 0), 0);
+      return mins / 60;
+    }
+
+    function check10hMilestone() {
+      const hrs = totalHours();
+      const tier = Math.floor(hrs / 10);
+      const rem = (hrs % 10).toFixed(1);
+      document.getElementById("milestoneChip").textContent = `10h Drop: ${rem} / 10h`;
+      document.getElementById("next10hHint").textContent = `Next 10h surprise in ${(10 - (hrs % 10)).toFixed(1)}h`;
+      document.getElementById("tierStat").textContent = `Tier ${tier}`;
+      document.getElementById("tierBar").style.width = `${(hrs % 10) * 10}%`;
+
+      if (tier > (state.lastClaimed10hTier || 0)) {
+        state.lastClaimed10hTier = tier;
+        const match = (state.rewards || []).find(r => Number(r.hours) === tier * 10);
+        document.getElementById("rewardTitle").textContent = `🏆 ${tier * 10}-Hour Ascent Unlocked!`;
+        document.getElementById("rewardDesc").textContent = match ? `${match.title} — ${match.desc}` : "Surprise reward unlocked!";
+        document.getElementById("rewardBanner").classList.remove("hidden");
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+        if (roomRef) setDoc(roomRef, { lastClaimed10hTier: tier }, { merge: true }).catch(() => {});
+      }
+    }
+
+    function triggerSurprise(taskTitle) {
+      const aura = (Number(document.body.dataset.aura || 0) + 1) % 5;
+      document.body.dataset.aura = String(aura);
+      const lines = state.sinhalaLines || [];
+      const line = lines[Math.floor(Math.random() * lines.length)] || "Awesome pace!";
+      const badges = ["Calm Tide", "Steady Ascent", "Focus Spark", "Quiet Win"];
+      const badge = badges[Math.floor(Math.random() * badges.length)];
+      document.getElementById("surpriseTitle").textContent = `✨ Envelope Opened · Badge: ${badge}`;
+      document.getElementById("surpriseBody").textContent = `"${line}" — Completed: ${taskTitle}`;
+      document.getElementById("surpriseBox").classList.remove("hidden");
+    }
+
+    function renderCharts() {
+      const logs = state.studyLogs || [];
+      const makeBars = (elId, buckets) => {
+        const max = Math.max(1, ...buckets.map(b => b.val));
+        document.getElementById(elId).innerHTML = buckets.map(b =>
+          `<div class="col"><em>${b.val > 0 ? b.val.toFixed(1) : ""}</em><i style="height:${Math.max(4, (b.val / max) * 85)}px"></i><span>${b.label}</span></div>`
+        ).join("");
+      };
+
+      const daily = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const val = logs.filter(l => l.date === d).reduce((s, l) => s + Number(l.minutes || 0) / 60, 0);
+        daily.push({ label: d.slice(5), val });
+      }
+      makeBars("dailyChart", daily);
+
+      const weekly = [0, 1, 2, 3].map(w => {
+        const start = Date.now() - (w + 1) * 7 * 86400000;
+        const end = Date.now() - w * 7 * 86400000;
+        const val = logs.filter(l => {
+          const t = new Date(l.date).getTime();
+          return t >= start && t < end;
+        }).reduce((s, l) => s + Number(l.minutes || 0) / 60, 0);
+        return { label: `W-${w + 1}`, val };
+      }).reverse();
+      makeBars("weeklyChart", weekly);
+
+      const monthly = [];
+      for (let m = 5; m >= 0; m--) {
+        const dt = new Date();
+        dt.setMonth(dt.getMonth() - m);
+        const ym = dt.toISOString().slice(0, 7);
+        const val = logs.filter(l => (l.date || "").startsWith(ym)).reduce((s, l) => s + Number(l.minutes || 0) / 60, 0);
+        monthly.push({ label: ym.slice(2), val });
+      }
+      makeBars("monthlyChart", monthly);
+    }
+
+    function render() {
+      document.getElementById("greetingTitle").textContent = state.greeting || "OPERATION: EPIC ASCENT 🔥";
+      const sName = state.studentName || "Student";
+      document.getElementById("studentName").textContent = sName;
+      document.getElementById("studentTagline").textContent = state.studentTagline || "A/L Science";
+      document.getElementById("examLabel").textContent = state.examLabel || "Exam Countdown";
+
+      const av = document.getElementById("studentAvatar");
+      if (state.avatarUrl) {
+        av.innerHTML = `<img src="${state.avatarUrl}" alt="${sName}" />`;
+      } else {
+        av.textContent = sName.charAt(0).toUpperCase();
+      }
+      updateClockAndCountdown();
+
+      if (state.secretNote && !state.secretSeen) {
+        document.getElementById("mentorNoteText").textContent = state.secretNote;
+        document.getElementById("mentorNoteBox").classList.remove("hidden");
+      } else {
+        document.getElementById("mentorNoteBox").classList.add("hidden");
+      }
+
+      const today = todayStr();
+      const todayTasks = (state.tasks || []).filter(t => t.date === today);
+      const doneToday = todayTasks.filter(t => t.done).length;
+      document.getElementById("todayStat").textContent = `${doneToday}/${todayTasks.length}`;
+      document.getElementById("todayBar").style.width = `${todayTasks.length ? (doneToday / todayTasks.length) * 100 : 0}%`;
+      document.getElementById("totalHoursStat").textContent = `${totalHours().toFixed(1)}h`;
+      check10hMilestone();
+
+      const filter = document.getElementById("subjectFilter").value;
+      const base = currentView === "today" ? todayTasks : (state.tasks || []);
+      const filtered = base.filter(t => filter === "ALL" || t.subject === filter);
+      document.getElementById("tasksHeading").textContent = currentView === "today" ? "Today's Recordings" : "All Recordings";
+
+      document.getElementById("taskList").innerHTML = filtered.length ? filtered.map(t => `
+        <div class="task ${t.done ? "done" : ""}">
+          <div class="task-left">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="window.__toggleTask('${t.id}')" />
+            <div>
+              <span class="tag ${t.subject}">${t.subject}</span>
+              <strong class="t-title" style="margin-left:6px;">${t.title}</strong>
+              <div class="muted">${t.date}${t.url ? ` · <a href="${t.url}" target="_blank">Watch</a>` : ""}</div>
+            </div>
+          </div>
+        </div>
+      `).join("") : `<div class="muted">No tasks in this view.</div>`;
+
+      document.getElementById("rewardsList").innerHTML = (state.rewards || []).map(r => {
+        const unlocked = totalHours() >= Number(r.hours);
+        return `<div class="task"><div><strong>${unlocked ? "🔓" : "🔒"} ${r.hours}h — ${r.title}</strong><div class="muted">${r.desc}</div></div></div>`;
+      }).join("");
+
+      renderCharts();
+
+      if (isAdmin) {
+        document.getElementById("adminTaskList").innerHTML = (state.tasks || []).map(t => `
+          <div class="task">
+            <div><span class="tag ${t.subject}">${t.subject}</span> <strong>${t.title}</strong> <span class="muted">(${t.date})</span></div>
+            <button class="danger sm" onclick="window.__delTask('${t.id}')">Delete</button>
+          </div>
+        `).join("") || `<div class="muted">No tasks.</div>`;
+
+        document.getElementById("adminLogList").innerHTML = (state.studyLogs || []).map(l => `
+          <div class="task">
+            <div><span class="tag ${l.subject}">${l.subject}</span> <strong>${l.minutes} min</strong> <span class="muted">(${l.date})</span></div>
+            <button class="danger sm" onclick="window.__delLog('${l.id}')">Delete</button>
+          </div>
+        `).join("") || `<div class="muted">No study logs.</div>`;
+
+        document.getElementById("adminMetaList").innerHTML = [
+          ...(state.sinhalaLines || []).map((line, i) => `
+            <div class="task">
+              <div><strong>Line:</strong> ${line}</div>
+              <button class="danger sm" onclick="window.__delLine(${i})">Delete</button>
+            </div>
+          `),
+          ...(state.rewards || []).map(r => `
+            <div class="task">
+              <div><strong>Reward (${r.hours}h):</strong> ${r.title}</div>
+              <button class="danger sm" onclick="window.__delReward('${r.id}')">Delete</button>
+            </div>
+          `)
+        ].join("") || `<div class="muted">No lines or rewards.</div>`;
+      }
+    }
+
+    window.switchView = (v) => {
+      currentView = v;
+      ["today", "all", "charts", "rewards"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("inactive", k !== v);
+      });
+      document.getElementById("view-tasks").classList.toggle("hidden", !(v === "today" || v === "all"));
+      document.getElementById("view-charts").classList.toggle("hidden", v !== "charts");
+      document.getElementById("view-rewards").classList.toggle("hidden", v !== "rewards");
+      render();
+    };
+
+    window.dismissMentorNote = () => {
+      state.secretSeen = true;
+      persist();
+    };
+
+    window.__toggleTask = (id) => {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done) triggerSurprise(t.title);
+      persist();
+    };
+
+    window.openAdminModal = () => {
+      const pin = prompt("Enter Mentor PIN:");
+      if (pin !== ADMIN_PIN) return alert("Wrong PIN");
+      isAdmin = true;
+      document.getElementById("admStudentName").value = state.studentName || "";
+      document.getElementById("admStudentTag").value = state.studentTagline || "";
+      document.getElementById("admAvatarUrl").value = state.avatarUrl || "";
+      document.getElementById("admExamLabel").value = state.examLabel || "";
+      document.getElementById("admExamDate").value = state.examDate || "";
+      document.getElementById("admGreeting").value = state.greeting || "OPERATION: EPIC ASCENT 🔥";
+      document.getElementById("admDate").value = todayStr();
+      document.getElementById("admLogDate").value = todayStr();
+      document.getElementById("adminPanel").classList.remove("hidden");
+      render();
+    };
+
+    window.closeAdmin = () => {
+      isAdmin = false;
+      document.getElementById("adminPanel").classList.add("hidden");
+    };
+
+    window.adminSaveProfile = () => {
+      state.studentName = document.getElementById("admStudentName").value.trim() || "Student";
+      state.studentTagline = document.getElementById("admStudentTag").value.trim();
+      state.avatarUrl = document.getElementById("admAvatarUrl").value.trim();
+      state.examLabel = document.getElementById("admExamLabel").value.trim() || "Exam Countdown";
+      state.examDate = document.getElementById("admExamDate").value;
+      persist();
+    };
+
+    window.adminSaveGreeting = () => {
+      const val = document.getElementById("admGreeting").value.trim();
+      if (!val) return;
+      state.greeting = val;
+      persist();
+    };
+
+    window.adminAddTask = () => {
+      const title = document.getElementById("admTitle").value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: "t_" + Date.now(),
+        subject: document.getElementById("admSubj").value,
+        title,
+        date: document.getElementById("admDate").value || todayStr(),
+        url: document.getElementById("admUrl").value.trim(),
+        done: false
+      });
+      document.getElementById("admTitle").value = "";
+      document.getElementById("admUrl").value = "";
+      persist();
+    };
+
+    window.__delTask = (id) => {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      persist();
+    };
+
+    window.openManualLogModal = () => {
+      const mins = prompt("Study minutes to log (manual only):");
+      if (!mins || isNaN(mins) || Number(mins) <= 0) return;
+      const subject = prompt("Subject (Physics / Chemistry / Biology):", "Physics") || "Physics";
+      state.studyLogs.push({ id: "l_" + Date.now(), subject, date: todayStr(), minutes: Number(mins) });
+      persist();
+    };
+
+    window.adminAddStudyLog = () => {
+      const mins = Number(document.getElementById("admLogMins").value);
+      if (!mins || mins <= 0) return;
+      state.studyLogs.push({
+        id: "l_" + Date.now(),
+        subject: document.getElementById("admLogSubj").value,
+        date: document.getElementById("admLogDate").value || todayStr(),
+        minutes: mins
+      });
+      document.getElementById("admLogMins").value = "";
+      persist();
+    };
+
+    window.__delLog = (id) => {
+      state.studyLogs = (state.studyLogs || []).filter(l => l.id !== id);
+      persist();
+    };
+
+    window.adminAddSinhala = () => {
+      const line = document.getElementById("admSinhala").value.trim();
+      if (!line) return;
+      state.sinhalaLines.push(line);
+      document.getElementById("admSinhala").value = "";
+      persist();
+    };
+
+    window.__delLine = (idx) => {
+      state.sinhalaLines.splice(idx, 1);
+      persist();
+    };
+
+    window.adminSetSecret = () => {
+      const note = document.getElementById("admSecret").value.trim();
+      state.secretNote = note;
+      state.secretSeen = false;
+      document.getElementById("admSecret").value = "";
+      persist();
+    };
+
+    window.adminAddReward = () => {
+      const hours = Number(document.getElementById("admRewardHours").value) || 10;
+      const title = document.getElementById("admRewardText").value.trim();
+      if (!title) return;
+      state.rewards.push({ id: "r_" + Date.now(), hours, title, desc: `${hours}h milestone reward` });
+      document.getElementById("admRewardText").value = "";
+      persist();
+    };
+
+    window.__delReward = (id) => {
+      state.rewards = (state.rewards || []).filter(r => r.id !== id);
+      persist();
+    };
+
+    pickOpeningLine();
+    render();
+  </script>
+</body>
+</html>
