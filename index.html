@@ -7,465 +7,288 @@
   <style>
     :root {
       --bg: #050814;
-      --bg-grid: rgba(0, 229, 255, 0.05);
-      --card: rgba(11, 18, 38, 0.88);
-      --card-2: rgba(16, 26, 54, 0.92);
+      --card: rgba(11, 18, 38, 0.92);
+      --card-2: rgba(17, 28, 58, 0.95);
       --text: #eef6ff;
       --muted: #8ea3c2;
       --accent: #00e5ff;
       --accent-2: #7c3aed;
       --glow-rgb: 0, 229, 255;
-      --border: rgba(var(--glow-rgb), 0.28);
+      --border: rgba(var(--glow-rgb), 0.3);
       --phy: #00e5ff;
       --che: #ff9e00;
       --bio: #00ff9d;
-      --glow: 0 0 18px rgba(var(--glow-rgb), 0.24);
     }
-
-    /* Time-of-day Cyber Themes */
-    body[data-period="morning"] {
-      --bg: #041018;
-      --accent: #00f0ff;
-      --accent-2: #10b981;
-      --glow-rgb: 0, 240, 255;
-    }
-    body[data-period="afternoon"] {
-      --bg: #120d05;
-      --accent: #ffae00;
-      --accent-2: #f97316;
-      --glow-rgb: 255, 174, 0;
-    }
-    body[data-period="evening"] {
-      --bg: #11071d;
-      --accent: #c084fc;
-      --accent-2: #ec4899;
-      --glow-rgb: 192, 132, 252;
-    }
-    body[data-period="night"] {
-      --bg: #050714;
-      --accent: #6366f1;
-      --accent-2: #a855f7;
-      --glow-rgb: 99, 102, 241;
-    }
-
-    /* Surprise Aura Overrides (on task completion) */
+    body[data-period="morning"] { --bg: #041018; --accent: #00f0ff; --accent-2: #10b981; --glow-rgb: 0, 240, 255; }
+    body[data-period="afternoon"] { --bg: #120d05; --accent: #ffae00; --accent-2: #f97316; --glow-rgb: 255, 174, 0; }
+    body[data-period="evening"] { --bg: #11071d; --accent: #c084fc; --accent-2: #ec4899; --glow-rgb: 192, 132, 252; }
+    body[data-period="night"] { --bg: #050714; --accent: #6366f1; --accent-2: #a855f7; --glow-rgb: 99, 102, 241; }
     body[data-aura="1"] { --accent: #ff9e00; --glow-rgb: 255, 158, 0; }
     body[data-aura="2"] { --accent: #00ff9d; --glow-rgb: 0, 255, 157; }
     body[data-aura="3"] { --accent: #b388ff; --glow-rgb: 179, 136, 255; }
     body[data-aura="4"] { --accent: #ff4d8d; --glow-rgb: 255, 77, 141; }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
+      margin: 0; min-height: 100vh; color: var(--text); padding: 14px;
       background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(var(--glow-rgb), 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--glow-rgb), 0.06) 1px, transparent 1px),
-        radial-gradient(circle at 15% 10%, rgba(var(--glow-rgb), 0.18), transparent 42%),
-        radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.16), transparent 44%);
-      background-size: 36px 36px, 36px 36px, auto, auto;
-      padding: 14px;
-      transition: background-color 0.9s ease, background-image 0.9s ease;
+      background-image: radial-gradient(circle at 20% 10%, rgba(var(--glow-rgb), 0.18), transparent 45%),
+                        radial-gradient(circle at 85% 90%, rgba(124, 58, 237, 0.16), transparent 45%);
+      transition: background-color .7s ease;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; }
+    .wrap { max-width: 920px; margin: 0 auto; }
 
-    .top-nav {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: var(--glow);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      position: sticky; top: 10px; z-index: 20;
-      backdrop-filter: blur(12px);
-    }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab {
-      background: transparent; color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; font-weight: 700;
-      cursor: pointer; transition: all .18s ease;
-    }
-    .tab.active {
-      background: var(--accent); color: #050814; border-color: var(--accent);
-      box-shadow: 0 0 12px rgba(var(--glow-rgb), 0.65);
-    }
-    .nav-right { display: flex; gap: 8px; align-items: center; }
-
-    .topbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .brand h1 {
-      margin: 0; font-size: 1.32rem; letter-spacing: 0.8px;
-      text-shadow: 0 0 14px rgba(var(--glow-rgb), 0.45);
-    }
-    .time-greet {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(var(--glow-rgb), 0.14);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      padding: 5px 12px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: 800; margin-top: 6px;
-    }
-    .brand .sub { font-size: 0.86rem; color: var(--muted); margin-top: 5px; }
-    .chip {
+    /* SINGLE TOP MENU */
+    .menu {
+      display: flex; gap: 6px; flex-wrap: wrap;
       background: var(--card); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      color: var(--accent);
+      border-radius: 14px; padding: 8px; margin-bottom: 14px;
+      position: sticky; top: 10px; z-index: 30; backdrop-filter: blur(10px);
     }
-
-    button, input, select, textarea {
-      font: inherit; border-radius: 11px; border: 1px solid rgba(255,255,255,0.16);
-      padding: 9px 12px; background: #0a1226; color: var(--text);
+    .menu button {
+      flex: 1 1 auto; background: transparent; color: var(--muted);
+      border: 1px solid transparent; border-radius: 10px; padding: 9px 12px;
+      font-weight: 800; cursor: pointer; font-size: 0.85rem;
     }
-    button {
-      background: var(--accent); color: #040812; border: none; font-weight: 800;
-      cursor: pointer; transition: transform .14s ease, filter .14s ease;
+    .menu button.active {
+      background: var(--accent); color: #050814;
+      box-shadow: 0 0 14px rgba(var(--glow-rgb), 0.55);
     }
-    button:hover { filter: brightness(1.08); }
-    button:active { transform: scale(0.97); }
-    button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    button.warn { background: var(--che); color: #090d16; }
-    button.danger { background: #ef4444; color: #fff; }
-    button.sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    button.btn-phy { background: var(--phy); color: #041019; }
-    button.btn-che { background: var(--che); color: #160c00; }
-    button.btn-bio { background: var(--bio); color: #041910; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      box-shadow: var(--glow);
-      margin-bottom: 14px;
-      backdrop-filter: blur(10px);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+    input, select, textarea {
+      width: 100%; font: inherit; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16); padding: 9px 11px;
+      background: #091124; color: var(--text);
+    }
+    button.act {
+      background: var(--accent); color: #050814; border: none;
+      border-radius: 10px; padding: 9px 13px; font-weight: 800; cursor: pointer;
+    }
+    button.danger {
+      background: #ef4444; color: #fff; border: none;
+      border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 0.78rem;
+    }
+    button.ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: 0.78rem;
     }
 
-    .profile-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; margin-bottom: 14px; }
-    @media (max-width: 700px) { .profile-hero { grid-template-columns: 1fr; } }
-    .profile-box { display: flex; align-items: center; gap: 14px; }
     .avatar {
-      width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #050814; font-size: 1.7rem; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; border: 2px solid var(--accent);
-      box-shadow: 0 0 16px rgba(var(--glow-rgb), 0.45);
+      width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); color: #050814; font-weight: 900; font-size: 1.4rem;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .live-clock { font-size: 1.25rem; font-weight: 900; color: var(--accent); letter-spacing: 0.8px; margin-top: 2px; }
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
-    .cd-cell {
-      background: rgba(5, 8, 20, 0.72); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 4px;
-    }
-    .cd-cell strong { display: block; font-size: 1.15rem; color: var(--accent); }
-    .cd-cell span { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.6px; }
-
-    .envelope {
-      background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.16), rgba(124,58,237,0.18));
-      border: 1.5px solid var(--accent);
-      border-radius: 15px; padding: 14px 16px; margin-bottom: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      animation: popIn .32s ease;
-    }
-    .banner {
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      color: #050814; border-radius: 15px; padding: 14px 16px; margin-bottom: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font-weight: 700; animation: popIn .32s ease;
-    }
-    @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
-
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .stat-val { font-size: 1.5rem; font-weight: 900; color: var(--text); margin-top: 4px; }
-    .muted { color: var(--muted); font-size: 0.83rem; }
-    .bar { height: 9px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar > i { display: block; height: 100%; background: var(--accent); transition: width .35s ease; }
+    .cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-top: 8px; }
+    .cd-box { background: #080f20; border: 1px solid var(--border); border-radius: 9px; padding: 6px; }
+    .cd-box strong { display: block; color: var(--accent); font-size: 1.05rem; }
+    .cd-box span { font-size: 0.65rem; color: var(--muted); }
 
     .task {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--card-2); border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 13px; padding: 11px 13px; margin-bottom: 8px;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
     }
     .task.done { opacity: 0.55; }
     .task.done .t-title { text-decoration: line-through; }
-    .task-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .tag { font-size: 0.72rem; font-weight: 900; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.3px; }
-    .Physics { background: rgba(0,229,255,0.18); color: var(--phy); border: 1px solid var(--phy); }
-    .Chemistry { background: rgba(255,158,0,0.18); color: var(--che); border: 1px solid var(--che); }
-    .Biology { background: rgba(0,255,157,0.18); color: var(--bio); border: 1px solid var(--bio); }
+    .tag { font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+    .Physics { color: var(--phy); border: 1px solid var(--phy); }
+    .Chemistry { color: var(--che); border: 1px solid var(--che); }
+    .Biology { color: var(--bio); border: 1px solid var(--bio); }
 
-    .study-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .study-card {
-      background: var(--card-2); border-radius: 14px; padding: 12px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .study-card.phy { border-top: 3px solid var(--phy); }
-    .study-card.che { border-top: 3px solid var(--che); }
-    .study-card.bio { border-top: 3px solid var(--bio); }
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-
-    .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; margin-bottom: 10px; }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
-
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .bars { display: flex; align-items: flex-end; gap: 7px; height: 145px; padding-top: 16px; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 130px; padding-top: 12px; }
     .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
-    .bar-stack { width: 100%; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; min-height: 2px; }
+    .bar-stack { width: 100%; display: flex; flex-direction: column-reverse; border-radius: 5px 5px 0 0; overflow: hidden; min-height: 2px; }
     .seg-phy { background: var(--phy); }
     .seg-che { background: var(--che); }
     .seg-bio { background: var(--bio); }
-    .col span { font-size: 0.67rem; color: var(--muted); }
-    .col em { font-style: normal; font-size: 0.65rem; color: var(--text); font-weight: 700; }
+    .col span { font-size: 0.66rem; color: var(--muted); }
+    .col em { font-style: normal; font-size: 0.65rem; font-weight: 700; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .hidden { display: none !important; }
-    a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .drop {
+      background: rgba(var(--glow-rgb), 0.14); border: 1px solid var(--accent);
+      border-radius: 12px; padding: 11px 13px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body data-period="night" data-aura="0">
   <div class="wrap">
-    <div class="top-nav">
-      <div class="nav-tabs">
-        <button class="tab active" id="tab-today" onclick="switchView('today')">Today's Tasks</button>
-        <button class="tab" id="tab-all" onclick="switchView('all')">All Tasks</button>
-        <button class="tab" id="tab-study" onclick="switchView('study')">Study Time</button>
-        <button class="tab" id="tab-rewards" onclick="switchView('rewards')">Rewards</button>
-      </div>
-      <div class="nav-right">
-        <span class="chip" id="milestoneChip">10h: 0.0 / 10h</span>
-        <button class="ghost sm" onclick="openAdminModal()">Admin</button>
-      </div>
-    </div>
+    <!-- TOP MENU: Clicking a tab switches ONLY to that view -->
+    <nav class="menu">
+      <button id="btn-today" class="active" onclick="go('today')">Today's Tasks</button>
+      <button id="btn-all" onclick="go('all')">All Tasks</button>
+      <button id="btn-study" onclick="go('study')">Study Time</button>
+      <button id="btn-rewards" onclick="go('rewards')">Rewards</button>
+      <button id="btn-admin" onclick="go('admin')">Admin</button>
+    </nav>
 
-    <div class="topbar">
-      <div class="brand">
-        <h1 id="greetingTitle">OPERATION: EPIC ASCENT 🔥</h1>
-        <div class="time-greet" id="timeGreeting">🌙 Good night!</div>
-        <div class="sub" id="openingLine">SYSTEM ONLINE — අද එක mission එකක් clear කරමු.</div>
-      </div>
-    </div>
-
-    <div class="profile-hero">
-      <div class="card profile-box" style="margin:0;">
-        <div class="avatar" id="studentAvatar">S</div>
-        <div>
-          <strong id="studentName" style="font-size:1.18rem;">Sayurangi</strong>
-          <div class="muted" id="studentTagline">A/L Science · Epic Ascent Mode</div>
-          <div class="live-clock" id="liveClock">--:--:--</div>
-          <div class="muted" id="liveDate">Loading...</div>
-        </div>
-      </div>
-
-      <div class="card" style="margin:0;">
-        <strong id="examLabel">A/L Exam Countdown</strong>
-        <div class="muted" id="examDateDisplay">Target date not set</div>
-        <div class="countdown-grid">
-          <div class="cd-cell"><strong id="cdDays">00</strong><span>DAYS</span></div>
-          <div class="cd-cell"><strong id="cdHours">00</strong><span>HRS</span></div>
-          <div class="cd-cell"><strong id="cdMins">00</strong><span>MIN</span></div>
-          <div class="cd-cell"><strong id="cdSecs">00</strong><span>SEC</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="mentorNoteBox" class="envelope hidden">
-      <div>
-        <strong>💌 SECRET TRANSMISSION FROM MENTOR</strong>
-        <div id="mentorNoteText" style="margin-top:4px; color:#fff;"></div>
-      </div>
-      <button class="sm" onclick="dismissMentorNote()">ACK</button>
-    </div>
-
-    <div id="surpriseBox" class="envelope hidden">
-      <div>
-        <strong id="surpriseTitle">⚡ MYSTERY DROP UNLOCKED</strong>
-        <div id="surpriseBody" class="muted" style="margin-top:4px; color:#eaf6ff;"></div>
-      </div>
-      <button class="ghost sm" onclick="document.getElementById('surpriseBox').classList.add('hidden')">OK</button>
-    </div>
-
-    <div id="rewardBanner" class="banner hidden">
-      <div>
-        <strong id="rewardTitle">🏆 10-HOUR OVERCLOCK UNLOCKED!</strong>
-        <div id="rewardDesc" style="font-size:0.88rem;"></div>
-      </div>
-      <button class="sm" style="background:#050814; color:#fff;" onclick="document.getElementById('rewardBanner').classList.add('hidden')">CLAIM</button>
-    </div>
-
-    <div class="stats">
+    <!-- VIEW 1 & 2: TASKS (Today / All) -->
+    <section id="view-tasks">
       <div class="card">
-        <div class="muted">Today's Tasks</div>
-        <div class="stat-val" id="todayStat">0/0</div>
-        <div class="bar"><i id="todayBar" style="width:0%"></i></div>
+        <div class="row" style="gap:14px;">
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div class="avatar" id="avatarBox">S</div>
+            <div>
+              <div id="timeGreet" style="color:var(--accent); font-weight:800; font-size:0.88rem;">🌙 Good night!</div>
+              <h2 id="brandTitle" style="margin:2px 0;">OPERATION: EPIC ASCENT 🔥</h2>
+              <div class="muted"><strong id="stuName">Sayurangi</strong> · <span id="liveClock">--:--:--</span></div>
+            </div>
+          </div>
+          <div style="min-width:220px; flex:1;">
+            <div class="muted" id="examTitle">A/L Exam Countdown</div>
+            <div class="cd-row">
+              <div class="cd-box"><strong id="cdD">00</strong><span>D</span></div>
+              <div class="cd-box"><strong id="cdH">00</strong><span>H</span></div>
+              <div class="cd-box"><strong id="cdM">00</strong><span>M</span></div>
+              <div class="cd-box"><strong id="cdS">00</strong><span>S</span></div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div id="secretDrop" class="drop hidden">
+        <div><strong>💌 Mentor Note:</strong> <span id="secretText"></span></div>
+        <button class="ghost" onclick="dismissSecret()">OK</button>
+      </div>
+      <div id="surpriseDrop" class="drop hidden">
+        <div><strong id="surpTitle">⚡ Drop:</strong> <span id="surpText"></span></div>
+        <button class="ghost" onclick="document.getElementById('surpriseDrop').classList.add('hidden')">OK</button>
+      </div>
+
       <div class="card">
-        <div class="muted">Manual Study Time</div>
-        <div class="stat-val" id="totalHoursStat">0.0h</div>
-        <div class="muted" id="next10hHint">Next 10h drop in 10.0h</div>
-      </div>
-      <div class="card">
-        <div class="muted">Ascent Tier</div>
-        <div class="stat-val" id="tierStat">Tier 0</div>
-        <div class="bar"><i id="tierBar" style="width:0%"></i></div>
-      </div>
-    </div>
-
-    <div id="view-tasks" class="card">
-      <div class="row-actions" style="justify-content:space-between; margin-bottom:10px;">
-        <strong id="tasksHeading">Today's Tasks</strong>
-        <select id="subjectFilter" onchange="render()">
-          <option value="ALL">All Subjects</option>
-          <option value="Physics">Physics</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="Biology">Biology</option>
-        </select>
-      </div>
-      <div id="taskList"></div>
-    </div>
-
-    <div id="view-study" class="card hidden">
-      <strong style="display:block; margin-bottom:8px;">Log Manual Study Time (Physics / Chemistry / Biology)</strong>
-      <div class="study-cards">
-        <div class="study-card phy stack">
-          <strong style="color:var(--phy);">⚡ Physics</strong>
-          <input id="stuPhyDate" type="date" />
-          <input id="stuPhyMins" type="number" min="1" placeholder="Minutes (e.g. 60)" />
-          <button class="btn-phy sm" onclick="studentAddLog('Physics', 'stuPhyDate', 'stuPhyMins')">+ Add Physics Time</button>
+        <div class="row" style="margin-bottom:10px;">
+          <strong id="tasksHeading">Today's Tasks</strong>
+          <select id="subjFilter" style="width:auto;" onchange="render()">
+            <option value="ALL">All Subjects</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+          </select>
         </div>
-        <div class="study-card che stack">
-          <strong style="color:var(--che);">🔥 Chemistry</strong>
-          <input id="stuCheDate" type="date" />
-          <input id="stuCheMins" type="number" min="1" placeholder="Minutes (e.g. 60)" />
-          <button class="btn-che sm" onclick="studentAddLog('Chemistry', 'stuCheDate', 'stuCheMins')">+ Add Chemistry Time</button>
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STUDY TIME (Subject-wise inputs + Daily/Weekly/Monthly charts) -->
+    <section id="view-study" class="card hidden">
+      <div class="row" style="margin-bottom:10px;">
+        <strong>Manual Study Time (Total: <span id="totHours">0.0h</span> · Tier <span id="tierNum">0</span>)</strong>
+        <span class="muted" id="next10h">Next 10h song in 10.0h</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="card stack" style="margin:0; border-top:3px solid var(--phy);">
+          <strong style="color:var(--phy);">⚡ Physics (<span id="hPhy">0.0h</span>)</strong>
+          <input id="dPhy" type="date" />
+          <input id="mPhy" type="number" min="1" placeholder="Minutes" />
+          <button class="act" onclick="addStudy('Physics','dPhy','mPhy')">+ Add Physics</button>
         </div>
-        <div class="study-card bio stack">
-          <strong style="color:var(--bio);">🧬 Biology</strong>
-          <input id="stuBioDate" type="date" />
-          <input id="stuBioMins" type="number" min="1" placeholder="Minutes (e.g. 60)" />
-          <button class="btn-bio sm" onclick="studentAddLog('Biology', 'stuBioDate', 'stuBioMins')">+ Add Biology Time</button>
+        <div class="card stack" style="margin:0; border-top:3px solid var(--che);">
+          <strong style="color:var(--che);">🔥 Chemistry (<span id="hChe">0.0h</span>)</strong>
+          <input id="dChe" type="date" />
+          <input id="mChe" type="number" min="1" placeholder="Minutes" />
+          <button class="act" onclick="addStudy('Chemistry','dChe','mChe')">+ Add Chemistry</button>
+        </div>
+        <div class="card stack" style="margin:0; border-top:3px solid var(--bio);">
+          <strong style="color:var(--bio);">🧬 Biology (<span id="hBio">0.0h</span>)</strong>
+          <input id="dBio" type="date" />
+          <input id="mBio" type="number" min="1" placeholder="Minutes" />
+          <button class="act" onclick="addStudy('Biology','dBio','mBio')">+ Add Biology</button>
         </div>
       </div>
-
-      <div class="legend">
-        <span><i class="dot" style="background:var(--phy)"></i>Physics: <strong id="phyTotH">0.0h</strong></span>
-        <span><i class="dot" style="background:var(--che)"></i>Chemistry: <strong id="cheTotH">0.0h</strong></span>
-        <span><i class="dot" style="background:var(--bio)"></i>Biology: <strong id="bioTotH">0.0h</strong></span>
+      <div class="grid-3">
+        <div class="card" style="margin:0;"><div class="muted">Daily (7d)</div><div class="bars" id="cDaily"></div></div>
+        <div class="card" style="margin:0;"><div class="muted">Weekly (4w)</div><div class="bars" id="cWeekly"></div></div>
+        <div class="card" style="margin:0;"><div class="muted">Monthly (6m)</div><div class="bars" id="cMonthly"></div></div>
       </div>
+    </section>
 
-      <div class="charts-grid">
-        <div class="card" style="margin:0;">
-          <div class="muted">Daily (Last 7 days - hrs)</div>
-          <div class="bars" id="dailyChart"></div>
-        </div>
-        <div class="card" style="margin:0;">
-          <div class="muted">Weekly (Last 4 weeks - hrs)</div>
-          <div class="bars" id="weeklyChart"></div>
-        </div>
-        <div class="card" style="margin:0;">
-          <div class="muted">Monthly (Last 6 months - hrs)</div>
-          <div class="bars" id="monthlyChart"></div>
+    <!-- VIEW 4: REWARDS & 10H SURPRISE SONG -->
+    <section id="view-rewards" class="card hidden">
+      <strong>10-Hour Milestone Rewards & Surprise Songs</strong>
+      <div id="songBar" class="drop hidden" style="margin-top:10px;">
+        <div><strong id="songTitle">🏆 10h Unlock</strong><div class="muted" id="songStatus">Ready</div></div>
+        <div class="row">
+          <button class="act" onclick="playSong()">▶ Play</button>
+          <button class="ghost" onclick="stopSong()">⏹ Stop</button>
         </div>
       </div>
-    </div>
+      <div id="rewardsList" style="margin-top:10px;"></div>
+    </section>
 
-    <div id="view-rewards" class="card hidden">
-      <strong>10-Hour Milestone Rewards</strong>
-      <p class="muted">හැම පැය 10ක manual study time එකකටම reward එකක් unlock වෙනවා.</p>
-      <div id="rewardsList"></div>
-    </div>
-
-    <div id="adminPanel" class="card hidden" style="border: 2px solid var(--accent);">
-      <div class="row-actions" style="justify-content:space-between; margin-bottom:12px;">
-        <strong>🛡️ ADMIN / MENTOR CONTROL PANEL</strong>
-        <button class="ghost sm" onclick="closeAdmin()">LOCK</button>
+    <!-- VIEW 5: ADMIN (PIN: chamix123) -->
+    <section id="view-admin" class="hidden">
+      <div id="adminLockCard" class="card stack" style="max-width:420px; margin:20px auto;">
+        <strong>🛡️ Mentor PIN Required</strong>
+        <input id="pinInput" type="password" placeholder="Enter PIN (chamix123)" onkeydown="if(event.key==='Enter')unlockAdmin()" />
+        <button class="act" onclick="unlockAdmin()">Unlock Admin</button>
+        <div class="muted" id="pinMsg"></div>
       </div>
 
-      <div class="grid-2">
-        <div class="card" style="margin:0;">
-          <strong>Student Profile & Exam Countdown</strong>
-          <div class="stack" style="margin-top:8px;">
-            <input id="admStudentName" placeholder="Student Name" />
-            <input id="admStudentTag" placeholder="Tagline" />
-            <input id="admAvatarUrl" placeholder="Profile Photo URL (optional)" />
-            <input id="admExamLabel" placeholder="Exam Title" />
-            <input id="admExamDate" type="datetime-local" />
-            <button onclick="adminSaveProfile()">Save Profile & Exam</button>
+      <div id="adminBody" class="hidden">
+        <div class="card row">
+          <strong>🛡️ Admin Control Panel</strong>
+          <button class="ghost" onclick="lockAdmin()">Lock</button>
+        </div>
+        <div class="grid-2">
+          <div class="card stack">
+            <strong>Student & Exam</strong>
+            <input id="aName" placeholder="Student Name" />
+            <input id="aAvatar" placeholder="Photo URL (optional)" />
+            <input id="aExamTitle" placeholder="Exam Title" />
+            <input id="aExamDate" type="datetime-local" />
+            <button class="act" onclick="saveProfile()">Save</button>
+          </div>
+          <div class="card stack">
+            <strong>Add Task</strong>
+            <select id="aSubj"><option>Physics</option><option>Chemistry</option><option>Biology</option></select>
+            <input id="aTaskTitle" placeholder="Task title" />
+            <input id="aTaskDate" type="date" />
+            <input id="aTaskUrl" placeholder="Link (optional)" />
+            <button class="act" onclick="addTask()">+ Add Task</button>
+          </div>
+          <div class="card stack">
+            <strong>Secret Note & Sinhala Line</strong>
+            <textarea id="aSecret" rows="2" placeholder="Secret note..."></textarea>
+            <button class="act" onclick="sendSecret()">Send Secret Note</button>
+            <input id="aLine" placeholder="Sinhala motivation line" />
+            <button class="ghost" onclick="addLine()">+ Add Line</button>
+          </div>
+          <div class="card stack">
+            <strong>10h Reward + Song</strong>
+            <input id="aRevH" type="number" min="10" step="10" value="10" />
+            <input id="aRevTitle" placeholder="Reward title" />
+            <input id="aRevSong" placeholder="MP3 URL (optional)" />
+            <button class="act" onclick="addReward()">+ Add Reward</button>
           </div>
         </div>
-
-        <div class="card" style="margin:0;">
-          <strong>Greeting & Add Task</strong>
-          <div class="stack" style="margin-top:8px;">
-            <input id="admGreeting" placeholder="Header title" />
-            <button class="ghost" onclick="adminSaveGreeting()">Save Title</button>
-            <select id="admSubj">
-              <option value="Physics">Physics</option>
-              <option value="Chemistry">Chemistry</option>
-              <option value="Biology">Biology</option>
-            </select>
-            <input id="admTitle" placeholder="Recording / Task title" />
-            <input id="admDate" type="date" />
-            <input id="admUrl" placeholder="YouTube / Drive link (optional)" />
-            <button onclick="adminAddTask()">+ Add Task</button>
-          </div>
-        </div>
-
-        <div class="card" style="margin:0;">
-          <strong>Admin Manual Study Time</strong>
-          <div class="stack" style="margin-top:8px;">
-            <select id="admLogSubj">
-              <option value="Physics">Physics</option>
-              <option value="Chemistry">Chemistry</option>
-              <option value="Biology">Biology</option>
-            </select>
-            <input id="admLogDate" type="date" />
-            <input id="admLogMins" type="number" min="1" placeholder="Minutes (e.g. 90)" />
-            <button class="warn" onclick="adminAddStudyLog()">+ Add Study Time</button>
-          </div>
-        </div>
-
-        <div class="card" style="margin:0;">
-          <strong>Sinhala Lines, Secret Note & Rewards</strong>
-          <div class="stack" style="margin-top:8px;">
-            <input id="admSinhala" placeholder="New Sinhala motivation line" />
-            <button class="ghost" onclick="adminAddSinhala()">+ Add Sinhala Line</button>
-            <textarea id="admSecret" rows="2" placeholder="Secret note for next open..."></textarea>
-            <button onclick="adminSetSecret()">Send Secret Note</button>
-            <input id="admRewardHours" type="number" min="10" step="10" value="10" placeholder="Milestone hours (10, 20...)" />
-            <input id="admRewardText" placeholder="Reward text" />
-            <button onclick="adminAddReward()">+ Add Reward</button>
-          </div>
-        </div>
+        <div class="card" id="aTaskList"></div>
       </div>
-
-      <div style="margin-top:14px;">
-        <strong>Manage Tasks</strong>
-        <div id="adminTaskList" style="margin-top:8px;"></div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <strong>Manage Study Logs</strong>
-        <div id="adminLogList" style="margin-top:8px;"></div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <strong>Manage Sinhala Lines & Rewards</strong>
-        <div id="adminMetaList" style="margin-top:8px;"></div>
-      </div>
-    </div>
+    </section>
   </div>
 
+  <audio id="audioEl" preload="none"></audio>
+
   <script type="module">
-    import { initializeApp } from "https://esm.sh/firebase@11.1.0/app";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://esm.sh/firebase@11.1.0/firestore";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const PIN = "chamix123";
+    const ROOM = "epic_ascent_rooms/main";
+    const KEY = "epic_ascent_clean_v1";
+    const today = () => new Date().toISOString().slice(0, 10);
 
     const firebaseConfig = {
       apiKey: "AIzaSyDVQrEB18W2bASR1KHGVYG4Jny-Fpk82F0",
@@ -477,121 +300,37 @@
       measurementId: "G-25RLQ323EM"
     };
 
-    const ADMIN_PIN = "chamix123";
-    const ROOM_DOC = "epic_ascent_rooms/main";
-    const LOCAL_KEY = "epic_ascent_cyber_v1";
-
-    const todayStr = () => new Date().toISOString().slice(0, 10);
-
-    const defaultState = () => ({
-      greeting: "OPERATION: EPIC ASCENT 🔥",
+    const seed = () => ({
       studentName: "Sayurangi",
-      studentTagline: "A/L Science · Epic Ascent Mode",
       avatarUrl: "",
-      examLabel: "A/L Exam Countdown",
+      examTitle: "A/L Exam Countdown",
       examDate: "2027-08-02T08:30",
       secretNote: "",
       secretSeen: false,
-      lastClaimed10hTier: 0,
-      sinhalaLines: [
-        "SYSTEM ONLINE — අද එක mission එකක් clear කරමු.",
-        "පරණ ගොඩවල් අමතක කරන්න; මේ tick එක තමයි ඔයාගේ power move එක.",
-        "දවසකට පොඩි push එකක් = නවත්තන්න බැරි momentum එකක්."
-      ],
-      rewards: [
-        { id: "r10", hours: 10, title: "First Overclock Treat", desc: "10 hours complete! Cozy snack / break." },
-        { id: "r20", hours: 20, title: "Cyber Ridge Reward", desc: "20 hours complete! Guilt-free evening off." }
-      ],
-      tasks: [
-        { id: "t1", subject: "Physics", title: "Mechanics Rec - Part 1", date: todayStr(), url: "", done: false },
-        { id: "t2", subject: "Chemistry", title: "Organic Mechanisms Recap", date: todayStr(), url: "", done: false },
-        { id: "t3", subject: "Biology", title: "Ecology Recording", date: todayStr(), url: "", done: false }
-      ],
-      studyLogs: []
+      claimedTier: 0,
+      lines: ["අද එක step එකක් ඇති.", "Calm mind = steady ascent."],
+      rewards: [{ id: "r10", hours: 10, title: "10h Overclock Treat", songUrl: "" }],
+      tasks: [{ id: "t1", subject: "Physics", title: "Mechanics Rec 1", date: today(), url: "", done: false }],
+      logs: []
     });
 
-    let state = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null") || defaultState();
-    let currentView = "today";
-    let isAdmin = false;
+    let state = { ...seed(), ...(JSON.parse(localStorage.getItem(KEY) || "null") || {}) };
+    let mode = "today";
+    let adminUnlocked = false;
+    let currentSong = "";
     let roomRef = null;
 
-    ["stuPhyDate", "stuCheDate", "stuBioDate"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = todayStr();
-    });
-
-    function getColomboHour(now) {
-      const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Colombo",
-        hour: "2-digit",
-        hour12: false
-      }).formatToParts(now);
-      return Number(parts.find(p => p.type === "hour")?.value || 0);
-    }
-
-    function applyTimeGreetingAndTheme(now) {
-      const hr = getColomboHour(now);
-      const name = state.studentName || "Sayurangi";
-      let period = "night";
-      let label = `🌙 Good night, ${name}!`;
-
-      if (hr >= 5 && hr < 12) {
-        period = "morning";
-        label = `🌅 Good morning, ${name}!`;
-      } else if (hr >= 12 && hr < 17) {
-        period = "afternoon";
-        label = `☀️ Good afternoon, ${name}!`;
-      } else if (hr >= 17 && hr < 21) {
-        period = "evening";
-        label = `🌆 Good evening, ${name}!`;
-      }
-
-      document.body.dataset.period = period;
-      document.getElementById("timeGreeting").textContent = label;
-    }
-
-    function updateClockAndCountdown() {
-      const now = new Date();
-      applyTimeGreetingAndTheme(now);
-
-      document.getElementById("liveClock").textContent = now.toLocaleTimeString("en-GB", {
-        timeZone: "Asia/Colombo", hour12: true
-      });
-      document.getElementById("liveDate").textContent = now.toLocaleDateString("en-GB", {
-        timeZone: "Asia/Colombo", weekday: "short", day: "numeric", month: "short", year: "numeric"
-      });
-
-      const targetStr = state.examDate;
-      if (!targetStr) {
-        document.getElementById("examDateDisplay").textContent = "Set target date in Admin panel";
-        ["cdDays","cdHours","cdMins","cdSecs"].forEach(id => document.getElementById(id).textContent = "00");
-        return;
-      }
-      const target = new Date(targetStr);
-      const diff = target.getTime() - now.getTime();
-      document.getElementById("examDateDisplay").textContent = target.toLocaleString("en-GB", {
-        day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
-      });
-      if (diff <= 0) {
-        ["cdDays","cdHours","cdMins","cdSecs"].forEach(id => document.getElementById(id).textContent = "00");
-        return;
-      }
-      document.getElementById("cdDays").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("cdHours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-    }
-    setInterval(updateClockAndCountdown, 1000);
+    ["dPhy","dChe","dBio","aTaskDate"].forEach(id => { const el = document.getElementById(id); if (el) el.value = today(); });
 
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
-      const [col, id] = ROOM_DOC.split("/");
+      const [col, id] = ROOM.split("/");
       roomRef = doc(db, col, id);
       onSnapshot(roomRef, (snap) => {
         if (snap.exists()) {
-          state = { ...defaultState(), ...snap.data() };
-          localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+          state = { ...seed(), ...snap.data() };
+          localStorage.setItem(KEY, JSON.stringify(state));
           render();
         } else {
           setDoc(roomRef, state).catch(() => {});
@@ -599,346 +338,221 @@
       }, () => {});
     } catch {}
 
-    function persist() {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
       if (roomRef) setDoc(roomRef, state, { merge: true }).catch(() => {});
       render();
     }
 
-    function pickOpeningLine() {
-      const lines = state.sinhalaLines?.length ? state.sinhalaLines : defaultState().sinhalaLines;
-      document.getElementById("openingLine").textContent = lines[Math.floor(Math.random() * lines.length)];
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523, 659, 784, 1046].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 0.6);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(ctx.currentTime + i * 0.14); o.stop(ctx.currentTime + i * 0.14 + 0.65);
+        });
+      } catch {}
     }
 
-    function totalHours() {
-      return (state.studyLogs || []).reduce((s, l) => s + Number(l.minutes || 0), 0) / 60;
+    window.playSong = () => {
+      const el = document.getElementById("audioEl");
+      const st = document.getElementById("songStatus");
+      if (!currentSong) { playChime(); st.textContent = "♪ Built-in cyber chime"; return; }
+      el.src = currentSong;
+      el.play().then(() => st.textContent = "♪ Playing 10h song").catch(() => st.textContent = "Tap Play again");
+    };
+    window.stopSong = () => { const el = document.getElementById("audioEl"); el.pause(); el.currentTime = 0; document.getElementById("songStatus").textContent = "⏹ Stopped"; };
+
+    function tickClock() {
+      const now = new Date();
+      const hr = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Colombo", hour: "2-digit", hour12: false }).format(now));
+      let p = "night", g = "🌙 Good night!";
+      if (hr >= 5 && hr < 12) { p = "morning"; g = "🌅 Good morning!"; }
+      else if (hr >= 12 && hr < 17) { p = "afternoon"; g = "☀️ Good afternoon!"; }
+      else if (hr >= 17 && hr < 21) { p = "evening"; g = "🌆 Good evening!"; }
+      document.body.dataset.period = p;
+      document.getElementById("timeGreet").textContent = `${g} ${state.studentName || ""}`;
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Colombo", hour12: true });
+
+      const diff = new Date(state.examDate || 0).getTime() - now.getTime();
+      const c = diff > 0 ? diff : 0;
+      document.getElementById("cdD").textContent = String(Math.floor(c / 86400000)).padStart(2, "0");
+      document.getElementById("cdH").textContent = String(Math.floor((c % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cdM").textContent = String(Math.floor((c % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cdS").textContent = String(Math.floor((c % 60000) / 1000)).padStart(2, "0");
     }
+    setInterval(tickClock, 1000);
 
-    function check10hMilestone() {
-      const hrs = totalHours();
-      const tier = Math.floor(hrs / 10);
-      const rem = (hrs % 10).toFixed(1);
-      document.getElementById("milestoneChip").textContent = `10h: ${rem} / 10h`;
-      document.getElementById("next10hHint").textContent = `Next 10h drop in ${(10 - (hrs % 10)).toFixed(1)}h`;
-      document.getElementById("tierStat").textContent = `Tier ${tier}`;
-      document.getElementById("tierBar").style.width = `${(hrs % 10) * 10}%`;
-
-      if (tier > (state.lastClaimed10hTier || 0)) {
-        state.lastClaimed10hTier = tier;
-        const match = (state.rewards || []).find(r => Number(r.hours) === tier * 10);
-        document.getElementById("rewardTitle").textContent = `🏆 ${tier * 10}-HOUR OVERCLOCK UNLOCKED!`;
-        document.getElementById("rewardDesc").textContent = match ? `${match.title} — ${match.desc}` : "Surprise reward unlocked!";
-        document.getElementById("rewardBanner").classList.remove("hidden");
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-        if (roomRef) setDoc(roomRef, { lastClaimed10hTier: tier }, { merge: true }).catch(() => {});
-      }
-    }
-
-    function triggerSurprise(title) {
-      const aura = (Number(document.body.dataset.aura || 0) + 1) % 5;
-      document.body.dataset.aura = String(aura);
-      const lines = state.sinhalaLines || [];
-      const line = lines[Math.floor(Math.random() * lines.length)] || "Power move!";
-      const badges = ["Neon Pulse", "Apex Focus", "Cyber Surge", "Zero Friction"];
-      const badge = badges[Math.floor(Math.random() * badges.length)];
-      document.getElementById("surpriseTitle").textContent = `⚡ DROP UNLOCKED · BADGE: ${badge}`;
-      document.getElementById("surpriseBody").textContent = `"${line}" — Cleared: ${title}`;
-      document.getElementById("surpriseBox").classList.remove("hidden");
-    }
-
-    function sumBySubj(logs) {
+    function sumLogs(list) {
       let phy = 0, che = 0, bio = 0;
-      logs.forEach(l => {
+      list.forEach(l => {
         const h = Number(l.minutes || 0) / 60;
         if (l.subject === "Physics") phy += h;
         else if (l.subject === "Chemistry") che += h;
-        else if (l.subject === "Biology") bio += h;
+        else bio += h;
       });
       return { phy, che, bio, total: phy + che + bio };
     }
 
-    function renderStackedBars(elId, buckets) {
-      const max = Math.max(0.5, ...buckets.map(b => b.total));
-      document.getElementById(elId).innerHTML = buckets.map(b => {
-        const hPhy = (b.phy / max) * 100;
-        const hChe = (b.che / max) * 100;
-        const hBio = (b.bio / max) * 100;
-        return `
-          <div class="col">
-            <em>${b.total > 0 ? b.total.toFixed(1) : ""}</em>
-            <div class="bar-stack" style="height:${Math.max(4, hPhy + hChe + hBio)}px">
-              ${b.phy > 0 ? `<div class="seg-phy" style="height:${(b.phy / Math.max(0.01, b.total)) * 100}%"></div>` : ""}
-              ${b.che > 0 ? `<div class="seg-che" style="height:${(b.che / Math.max(0.01, b.total)) * 100}%"></div>` : ""}
-              ${b.bio > 0 ? `<div class="seg-bio" style="height:${(b.bio / Math.max(0.01, b.total)) * 100}%"></div>` : ""}
-            </div>
-            <span>${b.label}</span>
-          </div>`;
-      }).join("");
-    }
-
-    function renderCharts() {
-      const logs = state.studyLogs || [];
-      const totals = sumBySubj(logs);
-      document.getElementById("phyTotH").textContent = totals.phy.toFixed(1) + "h";
-      document.getElementById("cheTotH").textContent = totals.che.toFixed(1) + "h";
-      document.getElementById("bioTotH").textContent = totals.bio.toFixed(1) + "h";
-
-      const daily = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-        daily.push({ label: d.slice(5), ...sumBySubj(logs.filter(l => l.date === d)) });
-      }
-      renderStackedBars("dailyChart", daily);
-
-      const weekly = [0, 1, 2, 3].map(w => {
-        const start = Date.now() - (w + 1) * 7 * 86400000;
-        const end = Date.now() - w * 7 * 86400000;
-        const wLogs = logs.filter(l => {
-          const t = new Date(l.date).getTime();
-          return t >= start && t < end;
-        });
-        return { label: `W-${w + 1}`, ...sumBySubj(wLogs) };
-      }).reverse();
-      renderStackedBars("weeklyChart", weekly);
-
-      const monthly = [];
-      for (let m = 5; m >= 0; m--) {
-        const dt = new Date();
-        dt.setMonth(dt.getMonth() - m);
-        const ym = dt.toISOString().slice(0, 7);
-        monthly.push({ label: ym.slice(2), ...sumBySubj(logs.filter(l => (l.date || "").startsWith(ym))) });
-      }
-      renderStackedBars("monthlyChart", monthly);
+    function drawBars(id, arr) {
+      const max = Math.max(0.5, ...arr.map(x => x.total));
+      document.getElementById(id).innerHTML = arr.map(b => `
+        <div class="col">
+          <em>${b.total > 0 ? b.total.toFixed(1) : ""}</em>
+          <div class="bar-stack" style="height:${Math.max(4, (b.total / max) * 95)}px">
+            ${b.phy > 0 ? `<div class="seg-phy" style="height:${(b.phy / Math.max(0.01, b.total)) * 100}%"></div>` : ""}
+            ${b.che > 0 ? `<div class="seg-che" style="height:${(b.che / Math.max(0.01, b.total)) * 100}%"></div>` : ""}
+            ${b.bio > 0 ? `<div class="seg-bio" style="height:${(b.bio / Math.max(0.01, b.total)) * 100}%"></div>` : ""}
+          </div>
+          <span>${b.label}</span>
+        </div>`).join("");
     }
 
     function render() {
-      document.getElementById("greetingTitle").textContent = state.greeting || "OPERATION: EPIC ASCENT 🔥";
-      const sName = state.studentName || "Student";
-      document.getElementById("studentName").textContent = sName;
-      document.getElementById("studentTagline").textContent = state.studentTagline || "A/L Science";
-      document.getElementById("examLabel").textContent = state.examLabel || "Exam Countdown";
-
-      const av = document.getElementById("studentAvatar");
-      av.innerHTML = state.avatarUrl ? `<img src="${state.avatarUrl}" alt="${sName}" />` : sName.charAt(0).toUpperCase();
-      updateClockAndCountdown();
+      tickClock();
+      const name = state.studentName || "Student";
+      document.getElementById("stuName").textContent = name;
+      document.getElementById("examTitle").textContent = state.examTitle || "Exam Countdown";
+      const av = document.getElementById("avatarBox");
+      av.innerHTML = state.avatarUrl ? `<img src="${state.avatarUrl}" alt="${name}" />` : name.charAt(0).toUpperCase();
 
       if (state.secretNote && !state.secretSeen) {
-        document.getElementById("mentorNoteText").textContent = state.secretNote;
-        document.getElementById("mentorNoteBox").classList.remove("hidden");
-      } else {
-        document.getElementById("mentorNoteBox").classList.add("hidden");
+        document.getElementById("secretText").textContent = state.secretNote;
+        document.getElementById("secretDrop").classList.remove("hidden");
+      } else document.getElementById("secretDrop").classList.add("hidden");
+
+      const f = document.getElementById("subjFilter").value;
+      const list = (mode === "today" ? state.tasks.filter(t => t.date === today()) : state.tasks)
+        .filter(t => f === "ALL" || t.subject === f);
+      document.getElementById("tasksHeading").textContent = mode === "today" ? "Today's Tasks" : "All Tasks";
+      document.getElementById("taskList").innerHTML = list.length ? list.map(t => `
+        <div class="task ${t.done ? "done" : ""}">
+          <label style="display:flex; gap:10px; align-items:center; cursor:pointer;">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+            <div><span class="tag ${t.subject}">${t.subject}</span> <strong class="t-title">${t.title}</strong>
+            <div class="muted">${t.date}${t.url ? ` · <a href="${t.url}" target="_blank">Link</a>` : ""}</div></div>
+          </label>
+        </div>`).join("") : `<div class="muted">No tasks.</div>`;
+
+      const tot = sumLogs(state.logs);
+      document.getElementById("totHours").textContent = tot.total.toFixed(1) + "h";
+      document.getElementById("hPhy").textContent = tot.phy.toFixed(1) + "h";
+      document.getElementById("hChe").textContent = tot.che.toFixed(1) + "h";
+      document.getElementById("hBio").textContent = tot.bio.toFixed(1) + "h";
+      const tier = Math.floor(tot.total / 10);
+      document.getElementById("tierNum").textContent = tier;
+      document.getElementById("next10h").textContent = `Next 10h song in ${(10 - (tot.total % 10)).toFixed(1)}h`;
+
+      if (tier > (state.claimedTier || 0)) {
+        state.claimedTier = tier;
+        const match = state.rewards.find(r => Number(r.hours) === tier * 10);
+        currentSong = match?.songUrl || "";
+        document.getElementById("songTitle").textContent = `🏆 ${tier * 10}h Unlock — ${match?.title || "Surprise"}`;
+        document.getElementById("songBar").classList.remove("hidden");
+        save();
       }
 
-      const today = todayStr();
-      const todayTasks = (state.tasks || []).filter(t => t.date === today);
-      const doneToday = todayTasks.filter(t => t.done).length;
-      document.getElementById("todayStat").textContent = `${doneToday}/${todayTasks.length}`;
-      document.getElementById("todayBar").style.width = `${todayTasks.length ? (doneToday / todayTasks.length) * 100 : 0}%`;
-      document.getElementById("totalHoursStat").textContent = `${totalHours().toFixed(1)}h`;
-      check10hMilestone();
+      const daily = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(Date.now() - (6 - i) * 86400000).toISOString().slice(0, 10);
+        return { label: d.slice(5), ...sumLogs(state.logs.filter(l => l.date === d)) };
+      });
+      const weekly = [3, 2, 1, 0].map(w => {
+        const s = Date.now() - (w + 1) * 7 * 86400000, e = Date.now() - w * 7 * 86400000;
+        return { label: `W-${4 - w}`, ...sumLogs(state.logs.filter(l => { const t = new Date(l.date).getTime(); return t >= s && t < e; })) };
+      });
+      const monthly = Array.from({ length: 6 }, (_, i) => {
+        const dt = new Date(); dt.setMonth(dt.getMonth() - (5 - i));
+        const ym = dt.toISOString().slice(0, 7);
+        return { label: ym.slice(2), ...sumLogs(state.logs.filter(l => (l.date || "").startsWith(ym))) };
+      });
+      drawBars("cDaily", daily); drawBars("cWeekly", weekly); drawBars("cMonthly", monthly);
 
-      const filter = document.getElementById("subjectFilter").value;
-      const base = currentView === "today" ? todayTasks : (state.tasks || []);
-      const filtered = base.filter(t => filter === "ALL" || t.subject === filter);
-      document.getElementById("tasksHeading").textContent = currentView === "today" ? "Today's Tasks" : "All Tasks";
-
-      document.getElementById("taskList").innerHTML = filtered.length ? filtered.map(t => `
-        <div class="task ${t.done ? "done" : ""}">
-          <div class="task-left">
-            <input type="checkbox" ${t.done ? "checked" : ""} onchange="window.__toggleTask('${t.id}')" />
-            <div>
-              <span class="tag ${t.subject}">${t.subject}</span>
-              <strong class="t-title" style="margin-left:6px;">${t.title}</strong>
-              <div class="muted">${t.date}${t.url ? ` · <a href="${t.url}" target="_blank">Open Link</a>` : ""}</div>
-            </div>
-          </div>
-        </div>
-      `).join("") : `<div class="muted">No tasks in this view.</div>`;
-
-      document.getElementById("rewardsList").innerHTML = (state.rewards || []).map(r => {
-        const unlocked = totalHours() >= Number(r.hours);
-        return `<div class="task"><div><strong>${unlocked ? "🔓" : "🔒"} ${r.hours}h — ${r.title}</strong><div class="muted">${r.desc}</div></div></div>`;
+      document.getElementById("rewardsList").innerHTML = state.rewards.map(r => {
+        const ok = tot.total >= Number(r.hours);
+        return `<div class="task"><div><strong>${ok ? "🔓" : "🔒"} ${r.hours}h — ${r.title}</strong></div>
+          ${ok ? `<button class="act" onclick="previewSong('${encodeURIComponent(r.songUrl || "")}','${r.title}')">▶</button>` : ""}</div>`;
       }).join("");
 
-      renderCharts();
-
-      if (isAdmin) {
-        document.getElementById("adminTaskList").innerHTML = (state.tasks || []).map(t => `
-          <div class="task">
-            <div><span class="tag ${t.subject}">${t.subject}</span> <strong>${t.title}</strong> <span class="muted">(${t.date})</span></div>
-            <button class="danger sm" onclick="window.__delTask('${t.id}')">Delete</button>
-          </div>
-        `).join("") || `<div class="muted">No tasks.</div>`;
-
-        document.getElementById("adminLogList").innerHTML = (state.studyLogs || []).map(l => `
-          <div class="task">
-            <div><span class="tag ${l.subject}">${l.subject}</span> <strong>${l.minutes} min</strong> <span class="muted">(${l.date})</span></div>
-            <button class="danger sm" onclick="window.__delLog('${l.id}')">Delete</button>
-          </div>
-        `).join("") || `<div class="muted">No study logs.</div>`;
-
-        document.getElementById("adminMetaList").innerHTML = [
-          ...(state.sinhalaLines || []).map((line, i) => `
-            <div class="task">
-              <div><strong>Line:</strong> ${line}</div>
-              <button class="danger sm" onclick="window.__delLine(${i})">Delete</button>
-            </div>
-          `),
-          ...(state.rewards || []).map(r => `
-            <div class="task">
-              <div><strong>Reward (${r.hours}h):</strong> ${r.title}</div>
-              <button class="danger sm" onclick="window.__delReward('${r.id}')">Delete</button>
-            </div>
-          `)
-        ].join("") || `<div class="muted">No lines or rewards.</div>`;
+      if (adminUnlocked) {
+        document.getElementById("aTaskList").innerHTML = state.tasks.map(t => `
+          <div class="task"><div><span class="tag ${t.subject}">${t.subject}</span> ${t.title}</div>
+          <button class="danger" onclick="delTask('${t.id}')">Del</button></div>`).join("");
       }
     }
 
-    window.switchView = (v) => {
-      currentView = v;
-      ["today", "all", "study", "rewards"].forEach(k => {
-        document.getElementById("tab-" + k).classList.toggle("active", k === v);
-      });
+    window.go = (v) => {
+      mode = v;
+      ["today","all","study","rewards","admin"].forEach(k => document.getElementById("btn-" + k).classList.toggle("active", k === v));
       document.getElementById("view-tasks").classList.toggle("hidden", !(v === "today" || v === "all"));
       document.getElementById("view-study").classList.toggle("hidden", v !== "study");
       document.getElementById("view-rewards").classList.toggle("hidden", v !== "rewards");
+      document.getElementById("view-admin").classList.toggle("hidden", v !== "admin");
+      if (v === "admin") syncAdminInputs();
       render();
     };
 
-    window.studentAddLog = (subject, dateId, minsId) => {
-      const mins = Number(document.getElementById(minsId).value);
-      const date = document.getElementById(dateId).value || todayStr();
-      if (!mins || mins <= 0) return alert("Enter valid minutes");
-      state.studyLogs.push({ id: "l_" + Date.now(), subject, date, minutes: mins });
-      document.getElementById(minsId).value = "";
-      persist();
-    };
+    function syncAdminInputs() {
+      document.getElementById("aName").value = state.studentName || "";
+      document.getElementById("aAvatar").value = state.avatarUrl || "";
+      document.getElementById("aExamTitle").value = state.examTitle || "";
+      document.getElementById("aExamDate").value = state.examDate || "";
+    }
 
-    window.dismissMentorNote = () => {
-      state.secretSeen = true;
-      persist();
+    window.unlockAdmin = () => {
+      if (document.getElementById("pinInput").value.trim() === PIN) {
+        adminUnlocked = true;
+        document.getElementById("adminLockCard").classList.add("hidden");
+        document.getElementById("adminBody").classList.remove("hidden");
+        syncAdminInputs(); render();
+      } else document.getElementById("pinMsg").textContent = "Wrong PIN (use chamix123)";
     };
+    window.lockAdmin = () => { adminUnlocked = false; document.getElementById("adminBody").classList.add("hidden"); document.getElementById("adminLockCard").classList.remove("hidden"); };
 
-    window.__toggleTask = (id) => {
-      const t = state.tasks.find(x => x.id === id);
-      if (!t) return;
+    window.saveProfile = () => {
+      state.studentName = document.getElementById("aName").value.trim() || "Student";
+      state.avatarUrl = document.getElementById("aAvatar").value.trim();
+      state.examTitle = document.getElementById("aExamTitle").value.trim() || "Exam";
+      state.examDate = document.getElementById("aExamDate").value;
+      save();
+    };
+    window.addTask = () => {
+      const title = document.getElementById("aTaskTitle").value.trim(); if (!title) return;
+      state.tasks.unshift({ id: "t_" + Date.now(), subject: document.getElementById("aSubj").value, title, date: document.getElementById("aTaskDate").value || today(), url: document.getElementById("aTaskUrl").value.trim(), done: false });
+      document.getElementById("aTaskTitle").value = ""; document.getElementById("aTaskUrl").value = ""; save();
+    };
+    window.delTask = (id) => { state.tasks = state.tasks.filter(t => t.id !== id); save(); };
+    window.toggleTask = (id) => {
+      const t = state.tasks.find(x => x.id === id); if (!t) return;
       t.done = !t.done;
-      if (t.done) triggerSurprise(t.title);
-      persist();
+      if (t.done) {
+        document.body.dataset.aura = String((Number(document.body.dataset.aura || 0) + 1) % 5);
+        const line = state.lines[Math.floor(Math.random() * state.lines.length)] || "Nice!";
+        document.getElementById("surpTitle").textContent = "⚡ Drop:";
+        document.getElementById("surpText").textContent = `${line} (${t.title})`;
+        document.getElementById("surpriseDrop").classList.remove("hidden");
+      }
+      save();
     };
-
-    window.openAdminModal = () => {
-      const pin = prompt("Enter Mentor PIN:");
-      if (pin !== ADMIN_PIN) return alert("Wrong PIN");
-      isAdmin = true;
-      document.getElementById("admStudentName").value = state.studentName || "";
-      document.getElementById("admStudentTag").value = state.studentTagline || "";
-      document.getElementById("admAvatarUrl").value = state.avatarUrl || "";
-      document.getElementById("admExamLabel").value = state.examLabel || "";
-      document.getElementById("admExamDate").value = state.examDate || "";
-      document.getElementById("admGreeting").value = state.greeting || "OPERATION: EPIC ASCENT 🔥";
-      document.getElementById("admDate").value = todayStr();
-      document.getElementById("admLogDate").value = todayStr();
-      document.getElementById("adminPanel").classList.remove("hidden");
-      render();
+    window.addStudy = (subject, dId, mId) => {
+      const mins = Number(document.getElementById(mId).value); if (!mins || mins <= 0) return;
+      state.logs.push({ id: "l_" + Date.now(), subject, date: document.getElementById(dId).value || today(), minutes: mins });
+      document.getElementById(mId).value = ""; save();
     };
-
-    window.closeAdmin = () => {
-      isAdmin = false;
-      document.getElementById("adminPanel").classList.add("hidden");
+    window.sendSecret = () => { state.secretNote = document.getElementById("aSecret").value.trim(); state.secretSeen = false; document.getElementById("aSecret").value = ""; save(); };
+    window.dismissSecret = () => { state.secretSeen = true; save(); };
+    window.addLine = () => { const v = document.getElementById("aLine").value.trim(); if (v) { state.lines.push(v); document.getElementById("aLine").value = ""; save(); } };
+    window.addReward = () => {
+      const hours = Number(document.getElementById("aRevH").value) || 10;
+      const title = document.getElementById("aRevTitle").value.trim(); if (!title) return;
+      state.rewards.push({ id: "r_" + Date.now(), hours, title, songUrl: document.getElementById("aRevSong").value.trim() });
+      document.getElementById("aRevTitle").value = ""; document.getElementById("aRevSong").value = ""; save();
     };
+    window.previewSong = (u, t) => { currentSong = decodeURIComponent(u || ""); document.getElementById("songTitle").textContent = `♪ ${t}`; document.getElementById("songBar").classList.remove("hidden"); window.playSong(); };
 
-    window.adminSaveProfile = () => {
-      state.studentName = document.getElementById("admStudentName").value.trim() || "Student";
-      state.studentTagline = document.getElementById("admStudentTag").value.trim();
-      state.avatarUrl = document.getElementById("admAvatarUrl").value.trim();
-      state.examLabel = document.getElementById("admExamLabel").value.trim() || "Exam Countdown";
-      state.examDate = document.getElementById("admExamDate").value;
-      persist();
-    };
-
-    window.adminSaveGreeting = () => {
-      const val = document.getElementById("admGreeting").value.trim();
-      if (!val) return;
-      state.greeting = val;
-      persist();
-    };
-
-    window.adminAddTask = () => {
-      const title = document.getElementById("admTitle").value.trim();
-      if (!title) return;
-      state.tasks.unshift({
-        id: "t_" + Date.now(),
-        subject: document.getElementById("admSubj").value,
-        title,
-        date: document.getElementById("admDate").value || todayStr(),
-        url: document.getElementById("admUrl").value.trim(),
-        done: false
-      });
-      document.getElementById("admTitle").value = "";
-      document.getElementById("admUrl").value = "";
-      persist();
-    };
-
-    window.__delTask = (id) => {
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      persist();
-    };
-
-    window.adminAddStudyLog = () => {
-      const mins = Number(document.getElementById("admLogMins").value);
-      if (!mins || mins <= 0) return;
-      state.studyLogs.push({
-        id: "l_" + Date.now(),
-        subject: document.getElementById("admLogSubj").value,
-        date: document.getElementById("admLogDate").value || todayStr(),
-        minutes: mins
-      });
-      document.getElementById("admLogMins").value = "";
-      persist();
-    };
-
-    window.__delLog = (id) => {
-      state.studyLogs = (state.studyLogs || []).filter(l => l.id !== id);
-      persist();
-    };
-
-    window.adminAddSinhala = () => {
-      const line = document.getElementById("admSinhala").value.trim();
-      if (!line) return;
-      state.sinhalaLines.push(line);
-      document.getElementById("admSinhala").value = "";
-      persist();
-    };
-
-    window.__delLine = (idx) => {
-      state.sinhalaLines.splice(idx, 1);
-      persist();
-    };
-
-    window.adminSetSecret = () => {
-      const note = document.getElementById("admSecret").value.trim();
-      state.secretNote = note;
-      state.secretSeen = false;
-      document.getElementById("admSecret").value = "";
-      persist();
-    };
-
-    window.adminAddReward = () => {
-      const hours = Number(document.getElementById("admRewardHours").value) || 10;
-      const title = document.getElementById("admRewardText").value.trim();
-      if (!title) return;
-      state.rewards.push({ id: "r_" + Date.now(), hours, title, desc: `${hours}h milestone reward` });
-      document.getElementById("admRewardText").value = "";
-      persist();
-    };
-
-    window.__delReward = (id) => {
-      state.rewards = (state.rewards || []).filter(r => r.id !== id);
-      persist();
-    };
-
-    pickOpeningLine();
     render();
   </script>
 </body>
